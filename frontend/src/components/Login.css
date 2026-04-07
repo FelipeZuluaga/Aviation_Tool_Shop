@@ -1,0 +1,307 @@
+/* Definimos la paleta de colores inspirada en el logo */
+:root {
+  /* Fondo animado: Colores oscuros carbón y gris que se moverán */
+  --bg-color-1: #0f172a;  /* Carbón oscuro principal */
+  --bg-color-2: #1e293b;  /* Un gris un poco más claro (tono del logo) */
+  
+  --aviation-card-bg: rgba(31, 41, 55, 0.95); /* Gris muy oscuro, ligeramente transparente */
+  --aviation-accent: #6b7280;   /* Gris medio del logo */
+  --aviation-primary: #a3a3a3;  /* Gris claro del logo */
+  --aviation-active: #3b82f6;   /* Azul para la acción */
+  --aviation-white: #f3f4f6;    /* Blanco hueso */
+}
+
+/* Contenedor de pantalla completa */
+.login-screen-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden; /* Importante para que el fondo no se desborde */
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================= */
+/* CAPA DE FONDO ANIMADO - AQUÍ ESTÁ EL TRUCO */
+/* ========================================= */
+.animated-background-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Se asegura de estar detrás de la tarjeta */
+  
+  /* Creamos un degradado diagonal que es MUCHO más grande que la pantalla */
+  background: linear-gradient(-45deg, var(--bg-color-1), var(--bg-color-2), var(--bg-color-1), var(--bg-color-2));
+  background-size: 400% 400%; /* Tamaño gigante para que haya espacio para "moverse" */
+  
+  /* Aplicamos la animación */
+  animation: gradientAnimation 15s ease infinite; /* 15 segundos para una vuelta completa, movimiento infinito */
+}
+
+/* Definimos cómo se mueve el fondo */
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ========================================= */
+/* ESTILOS DE LA TARJETA (Mantenidos) */
+/* ========================================= */
+.login-card {
+  background: var(--aviation-card-bg);
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative; /* Asegura que esté sobre el fondo animado */
+  z-index: 1;
+}
+
+/* El resto de estilos se mantienen igual... */
+.logo-wrapper {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.login-logo {
+  width: 130px;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.login-card h2 {
+  margin: 0;
+  color: var(--aviation-primary); 
+  letter-spacing: 2px;
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: var(--aviation-accent); 
+  margin-bottom: 2.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--aviation-primary); 
+  margin-bottom: 0.6rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  background-color: rgba(0, 0, 0, 0.2); 
+  border-radius: 8px;
+  color: var(--aviation-white);
+  box-sizing: border-box; 
+  font-size: 0.9rem;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--aviation-active);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--aviation-active);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1.5px;
+  margin-top: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2);
+}
+
+.login-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -3px rgba(59, 130, 246, 0.3);
+}
+/* Definimos la paleta de colores inspirada en el logo para reusarla fácilmente */
+:root {
+  /* Fondo animado: Colores oscuros carbón y gris que se moverán */
+  --bg-color-1: #0f172a;  /* Carbón oscuro principal */
+  --bg-color-2: #1e293b;  /* Un gris un poco más claro (tono del logo) */
+  
+  --aviation-card-bg: rgba(31, 41, 55, 0.95); /* Gris muy oscuro, ligeramente transparente */
+  --aviation-accent: #6b7280;   /* Gris medio del logo */
+  --aviation-primary: #a3a3a3;  /* Gris claro del logo */
+  --aviation-active: #3b82f6;   /* Azul para la acción */
+  --aviation-white: #f3f4f6;    /* Blanco hueso */
+}
+
+/* Contenedor de pantalla completa */
+.login-screen-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden; /* Importante para que el fondo no se desborde */
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================= */
+/* CAPA DE FONDO ANIMADO - AQUÍ ESTÁ EL TRUCO */
+/* ========================================= */
+.background-carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; /* Se asegura de estar detrás de la tarjeta */
+  background-size: cover; /* La imagen cubre todo el fondo */
+  background-position: center; /* Centramos la imagen */
+  background-repeat: no-repeat;
+  
+  /* Definimos la transición para que el cambio de imagen sea suave */
+  transition: background-image 2s ease-in-out; /* Transición de 2 segundos */
+}
+
+/* Un degradado oscuro para que el texto de aviación resalte */
+.dark-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(0,0,0,0.7) 100%);
+}
+
+/* ========================================= */
+/* ESTILOS DE LA TARJETA (Mantenidos) */
+/* ========================================= */
+.login-card {
+  background: var(--aviation-card-bg);
+  padding: 3rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  position: relative; /* Asegura que esté sobre el fondo animado */
+  z-index: 1;
+}
+
+/* El resto de estilos se mantienen igual... */
+.logo-wrapper {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.login-logo {
+  width: 130px;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.login-card h2 {
+  margin: 0;
+  color: var(--aviation-primary); 
+  letter-spacing: 2px;
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.subtitle {
+  color: var(--aviation-accent); 
+  margin-bottom: 2.5rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--aviation-primary); 
+  margin-bottom: 0.6rem;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  background-color: rgba(0, 0, 0, 0.2); 
+  border-radius: 8px;
+  color: var(--aviation-white);
+  box-sizing: border-box; 
+  font-size: 0.9rem;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--aviation-active);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--aviation-active);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 1.5px;
+  margin-top: 1rem;
+  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.2);
+}
+
+.login-btn:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px -3px rgba(59, 130, 246, 0.3);
+}
